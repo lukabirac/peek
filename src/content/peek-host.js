@@ -398,7 +398,7 @@
     }
 
     /**
-     * The only chrome in a peek: three round buttons on the scrim, just
+     * The only chrome in a peek: four round buttons on the scrim, just
      * outside the pane's top-right corner. No toolbar, no title, no URL —
      * the pane is the page and nothing else.
      */
@@ -418,14 +418,15 @@
       };
 
       this.btnClose = orb("close", ICONS.close, "Close");
+      this.btnCopy = orb("copy", ICONS.copy, "Copy Link");
       this.btnPromote = orb("promote", ICONS.promote, "Open as Tab");
 
-      rail.append(this.btnClose, this.btnPromote, this._splitSlot());
+      rail.append(this.btnClose, this.btnCopy, this.btnPromote, this._splitSlot());
       return rail;
     }
 
     /**
-     * The split button, alone among the three, cannot be an ordinary button:
+     * The split button, alone among the four, cannot be an ordinary button:
      * chrome.sidePanel.open() demands live user activation, and activation is
      * gone by the time a content script's message reaches the worker. So the
      * button is an extension document laid into the rail, and the click is
@@ -598,6 +599,9 @@
           break;
         case "promote":
           this.promote();
+          break;
+        case "copy":
+          this.copyLink();
           break;
         case "close":
           this.close();
@@ -1059,13 +1063,29 @@
       this._toChild({ action: "forward" });
     }
 
-    /** No button for this any more — ⌘⇧C only, as in Arc. */
     async copyLink() {
       const u = this.url();
       if (!u) return;
       try {
         await navigator.clipboard.writeText(u);
-      } catch {}
+        this._copyFeedback(true);
+      } catch {
+        this._copyFeedback(false);
+      }
+    }
+
+    _copyFeedback(copied) {
+      if (!this.btnCopy) return;
+      clearTimeout(this._copyT);
+      this.btnCopy.innerHTML = copied ? ICONS.check : ICONS.copy;
+      this.btnCopy.dataset.tip = copied ? "Copied" : "Couldn’t Copy";
+      this.btnCopy.setAttribute("aria-label", this.btnCopy.dataset.tip);
+      this._copyT = setTimeout(() => {
+        if (!this.btnCopy) return;
+        this.btnCopy.innerHTML = ICONS.copy;
+        this.btnCopy.dataset.tip = "Copy Link";
+        this.btnCopy.setAttribute("aria-label", "Copy Link");
+      }, 1400);
     }
 
     /**
@@ -1249,6 +1269,7 @@
       clearTimeout(this._dragT);
       clearTimeout(this._railT);
       clearTimeout(this._morphT);
+      clearTimeout(this._copyT);
       window.removeEventListener("message", this._onMsg);
       lockScroll(false);
       try {

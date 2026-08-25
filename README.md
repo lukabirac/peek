@@ -16,7 +16,7 @@ Works in any Chromium browser on Manifest V3. Built and verified against
 - [Install](#install)
 - [Using it](#using-it)
   - [Opening a Peek](#opening-a-peek)
-  - [The three buttons](#the-three-buttons)
+  - [The four buttons](#the-four-buttons)
   - [Split](#split)
   - [Keyboard](#keyboard)
 - [Settings](#settings)
@@ -127,16 +127,17 @@ bar, no title, no chrome:
 
 <img src="docs/peek-loading.png" alt="A Peek still loading" width="420">
 
-### The three buttons
+### The four buttons
 
-The only chrome in a Peek is a rail of three round buttons on the scrim, just
+The only chrome in a Peek is a rail of four round buttons on the scrim, just
 outside the pane's top-right corner.
 
-<img src="docs/controls.png" alt="Close, Open as Tab, and Split with This Tab" width="320">
+<img src="docs/controls.png" alt="Peek controls" width="320">
 
 | | |
 |---|---|
 | **Close** | Nothing about your session changed. |
+| **Copy Link** | Copies the live URL, including navigation inside the Peek. |
 | **Open as Tab** | Promotes the Peek to a real tab, inserted right after the current one. |
 | **Split with This Tab** | Puts the peeked page beside the tab it came from, in the same window. |
 

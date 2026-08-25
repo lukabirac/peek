@@ -691,6 +691,9 @@
         case "hover":
           this.splitSlot.dataset.hover = d.on ? "1" : "0";
           break;
+        case "press":
+          this.splitSlot.dataset.pressed = d.on ? "1" : "0";
+          break;
         case "key":
           if (d.key === "Escape") this.close();
           break;

@@ -63,7 +63,13 @@ btn.addEventListener("click", attemptSplit);
 // :hover doesn't cross a document boundary, so the tooltip — which is drawn by
 // the host's shadow DOM — has to be told when the pointer is here.
 btn.addEventListener("pointerenter", () => toParent("hover", { on: true }));
-btn.addEventListener("pointerleave", () => toParent("hover", { on: false }));
+btn.addEventListener("pointerleave", () => {
+  toParent("hover", { on: false });
+  toParent("press", { on: false });
+});
+btn.addEventListener("pointerdown", () => toParent("press", { on: true }));
+btn.addEventListener("pointerup", () => toParent("press", { on: false }));
+btn.addEventListener("pointercancel", () => toParent("press", { on: false }));
 
 // The rail floats on the scrim, so anything typed while it holds focus still
 // has to reach the peek that owns it.

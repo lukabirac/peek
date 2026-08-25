@@ -255,6 +255,17 @@ dialog::backdrop {
   height: var(--orb);
   flex: 0 0 auto;
 }
+.orb-slot[data-frame="ready"] {
+  border-radius: 50%;
+  /* The extension frame is exactly 30×30, so a shadow painted inside it is
+     clipped at the frame edge. Paint the shared outer shadow on the host slot
+     while the child document keeps the surface and inset ring. Transform the
+     slot for the same reason: scaling the child would flatten the circle. */
+  box-shadow: var(--orb-shadow);
+  transition: transform 140ms var(--ease-out), box-shadow 120ms linear;
+}
+.orb-slot[data-frame="ready"][data-hover="1"] { transform: scale(1.07); }
+.orb-slot[data-frame="ready"][data-pressed="1"] { transform: scale(0.94); }
 .orb-slot .orb { position: absolute; inset: 0; }
 .orb-frame {
   position: absolute;
@@ -396,5 +407,7 @@ dialog::backdrop {
   .loader .spinner { animation-duration: 1.6s; }
   .orb { transition: background-color 120ms linear; }
   .orb:hover, .orb:active { transform: none; }
+  .orb-slot[data-frame="ready"][data-hover="1"],
+  .orb-slot[data-frame="ready"][data-pressed="1"] { transform: none; }
 }
 `;

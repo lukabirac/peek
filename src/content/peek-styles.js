@@ -3,9 +3,9 @@
  *
  * The peek is a clean pane of the page and nothing else: no toolbar, no
  * command bar, no title. The only chrome is a rail of round buttons floating
- * on the scrim just outside the pane's top-right corner — close, promote,
- * split. The palette is deliberately monochrome: the peek's job is to show
- * somebody else's page, so nothing here should compete with it for attention.
+ * on the scrim just outside the pane's top-right corner — close, copy,
+ * promote, split. The palette is deliberately monochrome: the peek's job is
+ * to show somebody else's page, so nothing here should compete for attention.
  *
  * Everything renders inside a closed shadow root attached to a <dialog> that
  * we put in the browser's top layer via showModal(). That buys us three

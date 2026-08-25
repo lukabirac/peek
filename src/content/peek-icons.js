@@ -12,6 +12,14 @@ const wrap = (d) =>
 globalThis.__PEEK__.ICONS = {
   close: wrap('<path d="M4.3 4.3l7.4 7.4M11.7 4.3l-7.4 7.4"/>'),
 
+  /* Two offset sheets — copy the current Peek URL. */
+  copy: wrap(
+    '<rect x="5.2" y="5.2" width="7.8" height="7.8" rx="1.7"/>' +
+      '<path d="M10.8 5.2V4.7A1.7 1.7 0 0 0 9.1 3H4.7A1.7 1.7 0 0 0 3 4.7v4.4a1.7 1.7 0 0 0 1.7 1.7h.5"/>'
+  ),
+
+  check: wrap('<path d="m3.4 8.2 2.8 2.8 6.4-6.4"/>'),
+
   /* Four corner brackets — the expand glyph Arc uses for "make this a tab". */
   promote: wrap(
     '<path d="M6.1 2.6H2.6v3.5"/><path d="M9.9 2.6h3.5v3.5"/>' +
